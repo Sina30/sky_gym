@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Sky Gym</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Energie (oben links) -->
+    <div id="energy" class="fade">
+        <span class="energy-icon">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        </span>
+        <div class="energy-track"><div class="energy-fill" id="energy-fill"></div></div>
+    </div>
+
+    <!-- Hinweis (oben links, einmal pro Übungsart) -->
+    <div id="hint" class="fade"></div>
+
+    <!-- Wiederholung (rechts mittig) -->
+    <div id="rep" class="fade">
+        <span id="rep-text">+1 Wdh.</span>
+        <svg class="rep-icon" viewBox="0 0 24 24"><path d="M2 10h2V8h2v8H4v-2H2v-4zm4-3h2v10H6V7zm10 0h2v10h-2V7zm2 1h2v2h2v4h-2v2h-2V8zM8 11h8v2H8v-2z"/></svg>
+        <small id="rep-gain"></small>
+    </div>
+
+    <!-- Cardio-Ring -->
+    <div id="ring" class="fade">
+        <svg viewBox="0 0 100 100">
+            <circle class="ring-track" cx="50" cy="50" r="42"/>
+            <circle class="ring-window" id="ring-window" cx="50" cy="50" r="42"/>
+            <circle class="ring-fill" id="ring-fill" cx="50" cy="50" r="42"/>
+        </svg>
+        <span class="ring-key" id="ring-key">SPACE</span>
+    </div>
+
+    <!-- Wiederholungen + Tasten (unten rechts) -->
+    <div id="panel" class="fade">
+        <div id="panel-rows"></div>
+        <div id="panel-prompts"></div>
+    </div>
+
+    <div id="toasts"></div>
+
+    <!-- Statistik (/gym) -->
+    <section id="stats" class="modal hidden">
+        <div class="sheet">
+            <header>
+                <span class="kicker">Fitness</span>
+                <h1>Sky Gym</h1>
+            </header>
+            <div class="skills">
+                <div class="skill">
+                    <div class="skill-row"><span id="st-strength-label">Kraft</span><b id="st-strength">0.0</b></div>
+                    <div class="skill-bar"><div id="st-strength-bar"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-row"><span id="st-stamina-label">Ausdauer</span><b id="st-stamina">0.0</b></div>
+                    <div class="skill-bar"><div id="st-stamina-bar"></div></div>
+                </div>
+            </div>
+            <dl class="facts">
+                <div><dt>Wiederholungen</dt><dd id="st-reps">0</dd></div>
+                <div><dt>Energie</dt><dd id="st-energy">100</dd></div>
+                <div><dt>Mitgliedschaft</dt><dd id="st-member">Inaktiv</dd></div>
+            </dl>
+            <footer>
+                <button class="btn" id="st-buy">Mitglied werden</button>
+                <button class="btn ghost" data-close>Schließen <span class="k">ESC</span></button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Mitgliedschaft -->
+    <section id="membership" class="modal hidden">
+        <div class="sheet small">
+            <header>
+                <span class="kicker">Mitgliedschaft</span>
+                <h1>Sky Gym</h1>
+            </header>
+            <p class="lead">Ohne aktive Mitgliedschaft kannst du die Geräte nicht benutzen.</p>
+            <div class="price">
+                <b id="ms-price">$500</b>
+                <span id="ms-days">7 Tage</span>
+            </div>
+            <p class="until" id="ms-until"></p>
+            <div class="pay" id="ms-accounts"></div>
+            <footer>
+                <button class="btn ghost" data-close>Abbrechen <span class="k">ESC</span></button>
+            </footer>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
